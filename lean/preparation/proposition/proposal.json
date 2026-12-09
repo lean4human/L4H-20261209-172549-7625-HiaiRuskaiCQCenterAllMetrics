@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real $\\alpha\\ge 0$ and $\\tau\\ne 0$ with $\\alpha^2+\\tau^2\\le 1$, consider the classical–quantum (CQ) qubit channel\n\n$$\n\\Phi_{\\alpha,\\tau}(w_0 I+w_1\\sigma_1+w_2\\sigma_2+w_3\\sigma_3)\n=w_0 I+\\alpha w_1\\sigma_1+\\tau w_0\\sigma_3 .\n$$",
+      "id": "channel-family",
+      "lean_fragment": "0 ≤ α → τ ≠ 0 → α^2 + τ^2 ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The supremum ranges over positive definite trace-one input matrices $\\rho\\in M_2(\\mathbb C)$ and nonzero traceless Hermitian matrices $A\\in M_2(\\mathbb C)$.",
+      "id": "input-state-and-tangent",
+      "lean_fragment": "∀ (t : ℝ), t ≠ 0 → ∀ (w y : HiaiRuskaiBlochVector),\n      hiaiRuskaiBlochDot w w < 1 → y ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $\\langle X,Y\\rangle=\\operatorname{Tr}(X^*Y)$. In an orthonormal eigenbasis of a positive definite $\\rho$ with eigenvalues $\\lambda_i$, the metric operator is\n\n$$\n(\\Omega_\\rho^\\kappa(X))_{ij}\n=\\frac{\\kappa(\\lambda_i/\\lambda_j)}{\\lambda_j}X_{ij}.\n$$",
+      "id": "spectral-pairing-and-extreme-form",
+      "lean_fragment": "let radiusSq := hiaiRuskaiBlochDot w w\n  let xi := (1 + s)^2 - (1 - s)^2 * radiusSq\n  ((1 + s)^2 * hiaiRuskaiBlochDot y y +\n    4 * s * (hiaiRuskaiBlochDot w y)^2 / (1 - radiusSq)) / xi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The class $\\mathcal K$ consists of positive operator-convex functions on $(0,\\infty)$ with $\\kappa(1)=1$ and $x\\kappa(x)=\\kappa(x^{-1})$ for $x>0$. Equations (8) and (10) represent these kernels by the Borel probability measures $m$ on $[0,1]$.\n\n$$\n\\kappa(x)=\\int_{[0,1]}\\kappa_s(x)\\,dm(s),\\qquad\n\\kappa_s(x)=\\frac{1+s}{2}\\left(\\frac{1}{x+s}+\\frac{1}{1+sx}\\right).\n$$",
+      "id": "kernel-measure-class",
+      "lean_fragment": "∀ (α τ : ℝ) (μ : Measure ℝ) [IsProbabilityMeasure μ],\n    0 ≤ α → τ ≠ 0 → α^2 + τ^2 ≤ 1 →\n    μ (Set.Icc (0 : ℝ) 1) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\kappa\\in\\mathcal K$, write the Riemannian contraction coefficient in (19) as the supremum of\n\n$$\nR_\\kappa(\\rho,A)=\n\\frac{\\langle\\Phi_{\\alpha,\\tau}(A),\\Omega_{\\Phi_{\\alpha,\\tau}(\\rho)}^\\kappa(\\Phi_{\\alpha,\\tau}(A))\\rangle}\n     {\\langle A,\\Omega_\\rho^\\kappa(A)\\rangle}.\n$$",
+      "id": "metric-quotient",
+      "lean_fragment": "hiaiRuskaiMetricForm μ ![α * w 0, 0, τ] ![α * y 0, 0, 0] /\n      hiaiRuskaiMetricForm μ w y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0<|\\tau|<1$ the output states are positive definite on the entire qubit space. At $|\\tau|=1$ the parameter condition forces $\\alpha=0$. The channel is constant on density matrices, and the output metric is taken on its support as in §2.4, so every ratio is zero.",
+      "id": "output-support",
+      "lean_fragment": "exact if α = 0 then 0 else\n    hiaiRuskaiMetricForm μ ![α * w 0, 0, τ] ![α * y 0, 0, 0] /\n      hiaiRuskaiMetricForm μ w y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the pair $\\rho=I/2$ and $A=t\\sigma_1$ attain the supremum for every admissible $(\\alpha,\\tau)$, every $\\kappa\\in\\mathcal K$, and every real $t\\ne0$? In other words, does the following equality hold?\n\n$$\n\\eta_\\kappa^{\\mathrm{Riem}}(\\Phi_{\\alpha,\\tau})=\nR_\\kappa(I/2,t\\sigma_1).\n$$",
+      "id": "all-kernel-center-attainment",
+      "lean_fragment": "hiaiRuskaiContractionRatio μ α τ w y ≤\n          hiaiRuskaiContractionRatio μ α τ 0 ![t, 0, 0]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-886e11fd92754ba325473ac678c43f4a1e57e1be",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full all-kernel comparison in real Bloch coordinates and uses a probability measure on the closed unit interval to represent every kernel. Its admissible center witness gives attainment.",
+      "credit": "Fumio Hiai and Mary Beth Ruskai proposed the all-kernel extension after Conjecture 6.3 in arXiv:1508.03551v1. The affirmative answer follows from the CQ reduction in their proof of Proposition 5.5, the representation (8), and the extreme-kernel maximizers in Theorem 6.2 and Appendix B.2.7.",
+      "motivation": "A common center maximizer determines the Riemannian contraction coefficient for each monotone metric from one qubit state and one first-axis tangent direction.",
+      "statement": "Let $I$ be the $2\\times2$ identity and $\\sigma_1,\\sigma_2,\\sigma_3$ the Pauli matrices. For real $\\alpha\\ge 0$ and $\\tau\\ne 0$ with $\\alpha^2+\\tau^2\\le 1$, consider the classical–quantum (CQ) qubit channel\n\n$$\n\\Phi_{\\alpha,\\tau}(w_0 I+w_1\\sigma_1+w_2\\sigma_2+w_3\\sigma_3)\n=w_0 I+\\alpha w_1\\sigma_1+\\tau w_0\\sigma_3 .\n$$\n\nFor $\\kappa\\in\\mathcal K$, write the Riemannian contraction coefficient in (19) as the supremum of\n\n$$\nR_\\kappa(\\rho,A)=\n\\frac{\\langle\\Phi_{\\alpha,\\tau}(A),\\Omega_{\\Phi_{\\alpha,\\tau}(\\rho)}^\\kappa(\\Phi_{\\alpha,\\tau}(A))\\rangle}\n     {\\langle A,\\Omega_\\rho^\\kappa(A)\\rangle}.\n$$\n\nDoes the pair $\\rho=I/2$ and $A=t\\sigma_1$ attain the supremum for every admissible $(\\alpha,\\tau)$, every $\\kappa\\in\\mathcal K$, and every real $t\\ne0$? In other words, does the following equality hold?\n\n$$\n\\eta_\\kappa^{\\mathrm{Riem}}(\\Phi_{\\alpha,\\tau})=\nR_\\kappa(I/2,t\\sigma_1).\n$$",
+      "title": "Hiai–Ruskai’s center optimality question for all monotone metrics on non-unital CQ qubit channels"
+    },
+    "zh": {
+      "contribution": "Lean 在实布洛赫坐标中陈述对所有度量核的比较，用集中在闭单位区间上的概率测度表示任意核，并用定义域内的中心见证表达取到上确界。",
+      "credit": "Fumio Hiai 与 Mary Beth Ruskai 在 arXiv:1508.03551v1 猜想 6.3 后提出对任意核的推广。命题 5.5 证明中的 CQ 归约、式 (8) 的分解以及定理 6.2 和附录 B.2.7 的共享中心极值点合起来给出肯定结论。",
+      "motivation": "共同的中心极值点使该族信道对任意单调度量的黎曼收缩系数都可通过一个量子比特输入态和一个第一泡利方向求得。",
+      "statement": "设 $I$ 为 $2\\times2$ 单位矩阵，$\\sigma_1,\\sigma_2,\\sigma_3$ 为泡利矩阵。对满足 $\\alpha\\ge0$、$\\tau\\ne0$ 及 $\\alpha^2+\\tau^2\\le1$ 的实参数，考虑经典–量子（CQ）量子比特信道\n\n$$\n\\Phi_{\\alpha,\\tau}(w_0 I+w_1\\sigma_1+w_2\\sigma_2+w_3\\sigma_3)\n=w_0 I+\\alpha w_1\\sigma_1+\\tau w_0\\sigma_3 .\n$$\n\n对 $\\kappa\\in\\mathcal K$，式 (19) 的黎曼收缩系数为下列比值的上确界。\n\n$$\nR_\\kappa(\\rho,A)=\n\\frac{\\langle\\Phi_{\\alpha,\\tau}(A),\\Omega_{\\Phi_{\\alpha,\\tau}(\\rho)}^\\kappa(\\Phi_{\\alpha,\\tau}(A))\\rangle}\n     {\\langle A,\\Omega_\\rho^\\kappa(A)\\rangle}.\n$$\n\n对每组允许的 $(\\alpha,\\tau)$、每个 $\\kappa\\in\\mathcal K$ 以及每个非零实数 $t$，中心态 $\\rho=I/2$ 和切矩阵 $A=t\\sigma_1$ 是否达到上确界？即下式是否成立？\n\n$$\n\\eta_\\kappa^{\\mathrm{Riem}}(\\Phi_{\\alpha,\\tau})=\nR_\\kappa(I/2,t\\sigma_1).\n$$",
+      "title": "Hiai–Ruskai 非保幺 CQ 量子比特信道在任意单调度量下的中心态最优性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172549-7625-HiaiRuskaiCQCenterAllMetrics",
+  "review_scope": {
+    "boundary_cases": "The two constant-channel endpoints |tau|=1 force alpha=0 and use the output support convention after (18). The zero branch is also correct for alpha=0 with full-rank output. At positive alpha the open input ball ensures full-rank output even on the CP boundary. Extreme parameters s=0 and s=1 are allowed.",
+    "correspondence": {
+      "conclusion": "The comparison has every admissible ratio on the left and the center ratio on the right. Since the center witness is admissible for every nonzero t, the comparison is equivalent to the attained supremum equality.",
+      "correspondence": "State coordinates (w_0,w_1,w_2) in Lean correspond respectively to the three Pauli directions numbered 1, 2 and 3 in the paper. Integrating the extreme Bloch form gives the metric form for that measure. The common normalization factor cancels in the quotient.",
+      "definitions": "The channel in section 6, the class K in section 2.2, the Hilbert–Schmidt pairing in section 2.1 and the metric and ratio in (17)–(19) are expressed in real Bloch coordinates using the extreme quadratic form of Appendix B.2.7.",
+      "hypotheses": "The real parameters lie in the closed CP disk with nonnegative alpha and nonzero tau. The measure is a probability carried by [0,1], the input state is positive definite and trace one, and both the tested tangent and the center witness are nonzero.",
+      "reviewer": "site-review-eLjVdDqffk4Wqcla70IcbqedlBlaf2Lhn2v3wZfoiUU",
+      "scope": "This is the post-Conjecture 6.3 all-kernel maximizer for the given non-unital CQ qubit family. Conjecture 6.3 covers three specified kernel values, and the standard-versus-symmetrized entropy question of section 7.1 concerns all finite-dimensional CPT channels.",
+      "source_statement": "The paragraph after Conjecture 6.3 in arXiv:1508.03551v1, pp. 19–20, identifies I/2 and the first Pauli tangent for the exact cases and asks about the extension to arbitrary choices of kappa."
+    },
+    "dependencies": "Use sections 2.1, 2.2 and 2.4, (8), (10), (17)–(19), the CQ reduction in the proof of Proposition 5.5, the channel in section 6, and Appendix B.2.7 (68)–(73). Target.lean imports Mathlib and defines its own Bloch forms and quotient.",
+    "domains": "The paper domain is the open real Bloch ball for states and real three-space minus zero for tangents. Lean uses Fin 3 → ℝ. The probability measure on the real line has full mass on the closed interval [0,1].",
+    "nonvacuity": "The center witness has squared state norm zero and nonzero tangent for every nonzero real t. For instance alpha=tau=1/2 with Dirac mass at s=1 and t=1 gives a nonconstant channel and a positive center ratio.",
+    "preparer": "site-publication-886e11fd92754ba325473ac678c43f4a1e57e1be",
+    "reviewer": "site-review-eLjVdDqffk4Wqcla70IcbqedlBlaf2Lhn2v3wZfoiUU",
+    "source_sha256": "288770b3f065a9cef163ad37065223659a0bde5f4ed45de7566e2761196f69a2",
+    "target_digest": "57592f23cc795b1c63f8dc7894dc3f688c553bfabcc46eb0aa3e6076e002cdf6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fumio Hiai",
+      "Mary Beth Ruskai"
+    ],
+    "locator": "§6, pp. 19–20, the paragraph immediately following Conjecture 6.3.",
+    "path": "README.md",
+    "prior_credit": "Hiai and Ruskai give a common center maximizer for every extreme kernel in Theorem 6.2 and Appendix B.2.7. The proof of Proposition 5.5 allows the supremum to be taken in the commutative input algebra generated by the identity and the first Pauli matrix. There the input state and the tangent commute, so the input quadratic form in each quotient is independent of the kernel. Each quotient on this algebra, including the one at the center, is therefore the integral of the corresponding extreme-kernel quotient against the measure in (8). Integrating the pointwise comparison proves center optimality for every kernel in K.",
+    "revision": "886e11fd92754ba325473ac678c43f4a1e57e1be",
+    "sha256": "288770b3f065a9cef163ad37065223659a0bde5f4ed45de7566e2761196f69a2"
+  },
+  "source_digest": "288770b3f065a9cef163ad37065223659a0bde5f4ed45de7566e2761196f69a2",
+  "sources": {
+    "README.md": {
+      "sha256": "288770b3f065a9cef163ad37065223659a0bde5f4ed45de7566e2761196f69a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\n\nabbrev HiaiRuskaiBlochVector := Fin 3 → ℝ\n\ndef hiaiRuskaiBlochDot (w y : HiaiRuskaiBlochVector) : ℝ :=\n  w 0 * y 0 + w 1 * y 1 + w 2 * y 2\n\n/-- The quadratic form of the extreme kernel, divided by four for a trace-one state.\nUses the Bloch formula in Appendix B.2.7, with the denominator from (69). -/\nnoncomputable def hiaiRuskaiExtremeForm (s : ℝ) (w y : HiaiRuskaiBlochVector) : ℝ :=\n  let radiusSq := hiaiRuskaiBlochDot w w\n  let xi := (1 + s)^2 - (1 - s)^2 * radiusSq\n  ((1 + s)^2 * hiaiRuskaiBlochDot y y +\n    4 * s * (hiaiRuskaiBlochDot w y)^2 / (1 - radiusSq)) / xi\n\n/-- Equation (8) represents each metric kernel by a probability measure on the unit interval. -/\nnoncomputable def hiaiRuskaiMetricForm (μ : Measure ℝ) (w y : HiaiRuskaiBlochVector) : ℝ :=\n  ∫ s, hiaiRuskaiExtremeForm s w y ∂μ\n\n/-- The quotient in (19) in Bloch coordinates. At the singular-output endpoints the\nchannel has the same output for every input and the output form on its support is zero. -/\nnoncomputable def hiaiRuskaiContractionRatio (μ : Measure ℝ) (α τ : ℝ)\n    (w y : HiaiRuskaiBlochVector) : ℝ := by\n  classical\n  exact if α = 0 then 0 else\n    hiaiRuskaiMetricForm μ ![α * w 0, 0, τ] ![α * y 0, 0, 0] /\n      hiaiRuskaiMetricForm μ w y\n\n/-- The center and any nonzero first-axis tangent attain the supremum. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (α τ : ℝ) (μ : Measure ℝ) [IsProbabilityMeasure μ],\n    0 ≤ α → τ ≠ 0 → α^2 + τ^2 ≤ 1 →\n    μ (Set.Icc (0 : ℝ) 1) = 1 →\n    ∀ (t : ℝ), t ≠ 0 → ∀ (w y : HiaiRuskaiBlochVector),\n      hiaiRuskaiBlochDot w w < 1 → y ≠ 0 →\n        hiaiRuskaiContractionRatio μ α τ w y ≤\n          hiaiRuskaiContractionRatio μ α τ 0 ![t, 0, 0]\n",
+    "state": "preparing",
+    "target_digest": "57592f23cc795b1c63f8dc7894dc3f688c553bfabcc46eb0aa3e6076e002cdf6"
+  },
+  "target_id": "proposition"
+}
