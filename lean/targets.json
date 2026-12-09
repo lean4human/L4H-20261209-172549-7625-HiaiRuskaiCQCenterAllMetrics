@@ -24,6 +24,30 @@
           "value": "共同的极值点使这族 CQ 信道对任意单调黎曼度量的收缩系数都可通过一个输入态和一个切方向求得。"
         }
       },
+      "review": {
+        "boundary_cases": "The two constant-channel endpoints |tau|=1 force alpha=0 and use the output support convention after (18). The zero branch is also correct for alpha=0 with full-rank output. At positive alpha the open input ball ensures full-rank output even on the CP boundary. Extreme parameters s=0 and s=1 are allowed.",
+        "correspondence": {
+          "conclusion": "The comparison has every admissible ratio on the left and the center ratio on the right. Since the center witness is admissible for every nonzero t, the comparison is equivalent to the attained supremum equality.",
+          "correspondence": "State coordinates (w_0,w_1,w_2) in Lean correspond respectively to the three Pauli directions numbered 1, 2 and 3 in the paper. Integrating the extreme Bloch form gives the metric form for that measure. The common normalization factor cancels in the quotient.",
+          "definitions": "The channel in section 6, the class K in section 2.2, the Hilbert–Schmidt pairing in section 2.1 and the metric and ratio in (17)–(19) are expressed in real Bloch coordinates using the extreme quadratic form of Appendix B.2.7.",
+          "hypotheses": "The real parameters lie in the closed CP disk with nonnegative alpha and nonzero tau. The measure is a probability carried by [0,1], the input state is positive definite and trace one, and both the tested tangent and the center witness are nonzero.",
+          "reviewer": "site-review-eLjVdDqffk4Wqcla70IcbqedlBlaf2Lhn2v3wZfoiUU",
+          "scope": "This is the post-Conjecture 6.3 all-kernel maximizer for the given non-unital CQ qubit family. Conjecture 6.3 covers three specified kernel values, and the standard-versus-symmetrized entropy question of section 7.1 concerns all finite-dimensional CPT channels.",
+          "source_statement": "The paragraph after Conjecture 6.3 in arXiv:1508.03551v1, pp. 19–20, identifies I/2 and the first Pauli tangent for the exact cases and asks about the extension to arbitrary choices of kappa."
+        },
+        "dependencies": "Use sections 2.1, 2.2 and 2.4, (8), (10), (17)–(19), the CQ reduction in the proof of Proposition 5.5, the channel in section 6, and Appendix B.2.7 (68)–(73). Target.lean imports Mathlib and defines its own Bloch forms and quotient.",
+        "domains": "The paper domain is the open real Bloch ball for states and real three-space minus zero for tangents. Lean uses Fin 3 → ℝ. The probability measure on the real line has full mass on the closed interval [0,1].",
+        "evidence": {
+          "audit_sha256": "9dae2cd9983858dbed6ea418ea3cbe38d6e0b1bec1dc6822cf17fbb5c1aaa153",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29a1571506b2709e2d2db8b6ec6df315fe81b172cf50500a68d120574c571405"
+        },
+        "nonvacuity": "The center witness has squared state norm zero and nonzero tangent for every nonzero real t. For instance alpha=tau=1/2 with Dirac mass at s=1 and t=1 gives a nonconstant channel and a positive center ratio.",
+        "preparer": "site-publication-886e11fd92754ba325473ac678c43f4a1e57e1be",
+        "reviewer": "site-review-eLjVdDqffk4Wqcla70IcbqedlBlaf2Lhn2v3wZfoiUU",
+        "source_sha256": "288770b3f065a9cef163ad37065223659a0bde5f4ed45de7566e2761196f69a2",
+        "target_digest": "57592f23cc795b1c63f8dc7894dc3f688c553bfabcc46eb0aa3e6076e002cdf6"
+      },
       "source": {
         "authors": [
           "Fumio Hiai",
@@ -35,7 +59,7 @@
         "revision": "886e11fd92754ba325473ac678c43f4a1e57e1be",
         "sha256": "288770b3f065a9cef163ad37065223659a0bde5f4ed45de7566e2761196f69a2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "57592f23cc795b1c63f8dc7894dc3f688c553bfabcc46eb0aa3e6076e002cdf6"
     }
   }
